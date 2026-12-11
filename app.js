@@ -28,10 +28,10 @@ function item(o){
   h+=pics(o.pics,o.pm);
   return h+'</div>';
 }
-var STAY={1:["ฉงชิ่ง","คืนวันที่ 18 ธ.ค."],2:["อู่หลง","คืนวันที่ 19 ธ.ค."],3:["ฉงชิ่ง","คืนวันที่ 20 ธ.ค."],4:["ฉงชิ่ง","คืนวันที่ 21 ธ.ค."],5:["เฉิงตู","คืนวันที่ 22 ธ.ค."],6:["เฉิงตู","คืนวันที่ 23 ธ.ค."],7:["เฉิงตู","คืนวันที่ 24 ธ.ค."],8:["เฉิงตู","คืนวันที่ 25 ธ.ค."]};
+var STAY={1:["ฉงชิ่ง","คืนวันที่ 18 ธ.ค.","IntercityHotel Chongqing Jiefangbei Pedestrian Street"],2:["อู่หลง","คืนวันที่ 19 ธ.ค.","Xianshanli Club Chongqing Fairy Mountain"],3:["ฉงชิ่ง","คืนวันที่ 20 ธ.ค.","IntercityHotel Chongqing Jiefangbei Pedestrian Street"],4:["ฉงชิ่ง","คืนวันที่ 21 ธ.ค.","IntercityHotel Chongqing Jiefangbei Pedestrian Street"],5:["เฉิงตู","คืนวันที่ 22 ธ.ค.","Atour S Hotel IFS, Taikoo Li, Chengdu"],6:["เฉิงตู","คืนวันที่ 23 ธ.ค.","Atour S Hotel IFS, Taikoo Li, Chengdu"],7:["เฉิงตู","คืนวันที่ 24 ธ.ค.","Atour S Hotel IFS, Taikoo Li, Chengdu"],8:["เฉิงตู","คืนวันที่ 25 ธ.ค.","Atour S Hotel IFS, Taikoo Li, Chengdu"]};
 function stayCard(n){
   var s=STAY[n];
-  return {name:"คืนนี้พักที่เมือง"+s[0],tag:"ที่พัก",tagc:"opt",p:[s[1]+" · ที่พักที่ท่านจองไว้เอง ในเมือง"+s[0]]};
+  return {name:s[2],tag:"ที่พัก",tagc:"opt",p:[s[1]+" · ที่พักที่ท่านจองไว้เอง ในเมือง"+s[0]]};
 }
 var FREE="อิสระรับประทานตามอัธยาศัย (ไกด์แนะนำร้าน)";
 function meal(t){return {name:t,tag:"อาหาร",tagc:"meal",p:[FREE]}}
@@ -179,7 +179,6 @@ function route(){
   var tt=id=="home"?"ฉงชิ่ง อู่หลง เฉิงตู 9 วัน · 18-26 ธ.ค. 2569":NAMES[id]+" · ฉงชิ่ง เฉิงตู 18-26 ธ.ค.";
   document.title=tt;window.scrollTo(0,0);var on=tabs.querySelector("a.on");if(on&&on.scrollIntoView)try{tabs.querySelector(".tabs-in").scrollLeft=on.offsetLeft-(tabs.clientWidth-on.offsetWidth)/2}catch(e){}
 }
-
 /* ---- Pre-trip preparation page (OP26-042 Chongqing-Chengdu). Built from the team's Qingdao/Nanning template, updated for this trip. ---- */
 function prep(){
   var B=function(t){return '<b style="font-weight:600">'+t+'</b>'};
@@ -235,7 +234,6 @@ function prep(){
   h+='<div class="note">ที่อยู่และเบอร์โทรอ้างอิงจากเว็บไซต์สถานกงสุลใหญ่ ณ นครเฉิงตู ตรวจเมื่อ 6 ธ.ค. 2569 ในกรณีฉุกเฉิน โปรดแจ้งมัคคุเทศก์หรือผู้ประสานงานก่อน</div></div>';
   return h+pn("prep");
 }
-
 var lb=document.createElement("div");lb.className="lb";lb.hidden=true;lb.setAttribute("role","dialog");lb.setAttribute("aria-modal","true");lb.setAttribute("aria-label","ดูรูปขยาย");
 lb.innerHTML='<button class="lb-x" aria-label="ปิด">&times;</button><button class="lb-p" aria-label="รูปก่อนหน้า">&#8249;</button><img alt=""><button class="lb-n" aria-label="รูปถัดไป">&#8250;</button><div class="lb-c"></div>';
 document.body.appendChild(lb);
